@@ -187,6 +187,7 @@ def test_distribution_counts_every_day_once(offline, market):
         assert sum(tail.y) == (losses >= risk).sum()
         assert sum(tail.y) + sum(others.y) == len(returns)
 
+
 def test_moving_average_chart_is_complete_over_one_month(offline):
     result = compare("us", "MSFT", "NVDA", "1M")
     for item in (result.first, result.second):

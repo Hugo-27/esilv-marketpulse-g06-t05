@@ -263,6 +263,7 @@ def _header(result: Comparison, first: str) -> html.Thead:
     names = [html.Th([swatch(i), item.short], scope="col") for i, item in enumerate(result.series)]
     return html.Thead(html.Tr([html.Th(first, scope="col"), *names]))
 
+
 def moving_averages(result: Comparison) -> html.Section:
     """Closing price of each instrument with its 20 and 50 day averages."""
     charts = [
@@ -287,6 +288,7 @@ def moving_averages(result: Comparison) -> html.Section:
             className="hint",
         ),
     )
+
 
 def indicator_table(result: Comparison, indicators: tuple = INDICATORS) -> html.Div:
     body = []

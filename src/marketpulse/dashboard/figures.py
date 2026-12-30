@@ -264,6 +264,7 @@ def volatility_chart(result: Comparison) -> go.Figure | None:
         return None
     return _line_chart(result, table)
 
+
 def moving_average_chart(result: Comparison, item: Instrument) -> go.Figure:
     """Closing price of one instrument with its moving averages."""
     closes = result.prices[item.symbol]
@@ -291,6 +292,7 @@ def moving_average_chart(result: Comparison, item: Instrument) -> go.Figure:
         showlegend=True, legend={"orientation": "h", "x": 0, "y": 1.12}, margin_t=32, margin_r=56
     )
     return figure.update_xaxes(range=[closes.index[0], closes.index[-1]], **DATE_TICKS)
+
 
 def risk_return_chart(result: Comparison) -> go.Figure:
     """Each series placed by its volatility and its performance."""

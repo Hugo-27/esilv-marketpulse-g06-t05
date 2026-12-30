@@ -186,3 +186,10 @@ def test_distribution_counts_every_day_once(offline, market):
         losses, risk = -returns[item.symbol], result.metrics[item.symbol].value_at_risk
         assert sum(tail.y) == (losses >= risk).sum()
         assert sum(tail.y) + sum(others.y) == len(returns)
+
+def test_moving_average_chart_is_complete_over_one_month(offline):
+    result = compare("us", "MSFT", "NVDA", "1M")
+    for item in (result.first, result.second):
+        traces = figures.moving_average_chart(result, item).data
+        assert [trace.name for trace in traces] == ["Close", "MA 20", "MA 50"]
+        assert result.moving_averages(item.symbol).notna().all().all()

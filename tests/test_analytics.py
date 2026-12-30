@@ -142,3 +142,10 @@ def test_var_is_exceeded_at_most_5_percent_of_the_time():
     risk = analytics.value_at_risk(returns)
     assert ((-returns > risk).mean() <= 0.05).all()
     assert (analytics.expected_shortfall(returns) >= risk).all()
+
+
+def test_moving_averages_by_hand():
+    result = analytics.moving_averages(pd.Series([10.0, 20.0, 30.0, 40.0]), windows=(2, 3))
+    assert result[2].iloc[1:].tolist() == [15, 25, 35]
+    assert result[3].iloc[2:].tolist() == [20, 30]
+    assert result.isna().sum().tolist() == [1, 2]

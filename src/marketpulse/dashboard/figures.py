@@ -265,6 +265,35 @@ def volatility_chart(result: Comparison) -> go.Figure | None:
     return _line_chart(result, table)
 
 
+def moving_average_chart(result: Comparison, item: Instrument) -> go.Figure:
+    """Closing price of one instrument with its moving averages."""
+    closes = result.prices[item.symbol]
+    figure = go.Figure()
+    figure.add_scatter(
+        x=closes.index,
+        y=closes,
+        name="Close",
+        mode="lines",
+        line={"color": theme.SERIES[result.series.index(item)], "width": 2},
+        hovertemplate="%{y:,.2f}",
+    )
+    averages = result.moving_averages(item.symbol)
+    for window, dash in zip(averages.columns, ("solid", "dash"), strict=True):
+        figure.add_scatter(
+            x=averages.index,
+            y=averages[window],
+            name=f"MA {window}",
+            mode="lines",
+            line={"color": theme.INK, "width": 1.5, "dash": dash},
+            hovertemplate="%{y:,.2f}",
+        )
+    _style(figure, 320)
+    figure.update_layout(
+        showlegend=True, legend={"orientation": "h", "x": 0, "y": 1.12}, margin_t=32, margin_r=56
+    )
+    return figure.update_xaxes(range=[closes.index[0], closes.index[-1]], **DATE_TICKS)
+
+
 def risk_return_chart(result: Comparison) -> go.Figure:
     """Each series placed by its volatility and its performance."""
     figure = go.Figure()

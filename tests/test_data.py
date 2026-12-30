@@ -57,6 +57,7 @@ def test_normalise_names_the_symbol_without_prices():
     with pytest.raises(ProviderError, match="C"):
         normalise(raw, ["A", "C"])
 
+
 def test_normalise_rejects_a_non_positive_price():
     raw = table(["A"])
     raw.iloc[0, 0] = 0

@@ -28,9 +28,9 @@ class YahooProvider:
                 auto_adjust=False,
                 progress=False,
                 timeout=15,
-                threads=False,  
+                threads=False,
             )
-        except Exception as error:  
+        except Exception as error:
             raise ProviderError(f"Yahoo Finance is unreachable: {error}") from error
         if raw is None or raw.empty:
             raise ProviderError("Yahoo Finance returned no data")

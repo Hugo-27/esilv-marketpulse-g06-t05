@@ -204,6 +204,7 @@ def analytics_page(result: Comparison) -> list:
             className="grid-2",
         ),
         distributions(result),
+        moving_averages(result),
         section(
             "Drawdown",
             "Distance below the highest close so far",
@@ -262,6 +263,30 @@ def _header(result: Comparison, first: str) -> html.Thead:
     names = [html.Th([swatch(i), item.short], scope="col") for i, item in enumerate(result.series)]
     return html.Thead(html.Tr([html.Th(first, scope="col"), *names]))
 
+def moving_averages(result: Comparison) -> html.Section:
+    """Closing price of each instrument with its 20 and 50 day averages."""
+    charts = [
+        html.Div(
+            [
+                html.H3([swatch(i), item.name]),
+                chart(
+                    figures.moving_average_chart(result, item),
+                    f"Closing price of {item.name} with its 20 and 50 day moving averages.",
+                ),
+            ]
+        )
+        for i, item in enumerate((result.first, result.second))
+    ]
+    return section(
+        "Moving averages",
+        f"Closing prices in {result.market.currency}, averages over 20 and 50 trading days",
+        html.Div(charts, className="grid-2"),
+        html.P(
+            "MA 20 above MA 50: recent prices are higher than the longer trend. Over one year, "
+            "each average starts once it has enough days.",
+            className="hint",
+        ),
+    )
 
 def indicator_table(result: Comparison, indicators: tuple = INDICATORS) -> html.Div:
     body = []

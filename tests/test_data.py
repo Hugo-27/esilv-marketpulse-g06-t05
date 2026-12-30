@@ -20,7 +20,7 @@ def table(symbols=US.symbols, days=5):
 
 
 class FakeProvider:
-    def init(self, error=None):
+    def __init__(self, error=None):
         self.error, self.calls = error, 0
 
     def fetch(self, market):

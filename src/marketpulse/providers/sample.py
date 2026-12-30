@@ -7,13 +7,13 @@ import pandas as pd
 from marketpulse.config import Market
 from marketpulse.providers.base import PriceHistory, ProviderError, normalise
 
-SNAPSHOT_DIR = Path(file).parent.parent / "data"
+SNAPSHOT_DIR = Path(__file__).parent.parent / "data"
 
 
 class SampleProvider:
     """Read the committed snapshot. Refresh it with scripts/update_snapshot.py."""
 
-    def init(self, directory: Path = SNAPSHOT_DIR) -> None:
+    def __init__(self, directory: Path = SNAPSHOT_DIR) -> None:
         self.directory = directory
 
     def fetch(self, market: Market) -> PriceHistory:

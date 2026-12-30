@@ -4,4 +4,4 @@ from marketpulse.providers.base import PriceHistory, PriceProvider, ProviderErro
 from marketpulse.providers.sample import SampleProvider
 from marketpulse.providers.yahoo import YahooProvider
 
-all = ["PriceHistory", "PriceProvider", "ProviderError", "SampleProvider", "YahooProvider"]
+__all__ = ["PriceHistory", "PriceProvider", "ProviderError", "SampleProvider", "YahooProvider"]

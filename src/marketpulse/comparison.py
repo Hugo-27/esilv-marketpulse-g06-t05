@@ -47,6 +47,14 @@ class Comparison:
         table = {i.symbol: analytics.rsi(closes[i.symbol].dropna()) for i in self.series[:2]}
         return pd.DataFrame(table).reindex(self.prices.index)
 
+        def moving_averages(self, symbol: str) -> pd.DataFrame:
+        """Moving averages of one instrument on the days of the period.
+
+        They use every price loaded, so a short period has values from its first day.
+        """
+        closes = self.history.prices[symbol].dropna()
+        return analytics.moving_averages(closes).reindex(self.prices.index)
+        
     def gap(self, symbol: str) -> float:
         """Performance minus the performance of the index, in percentage points."""
         points = self.metrics[symbol].performance - self.metrics[self.index.symbol].performance

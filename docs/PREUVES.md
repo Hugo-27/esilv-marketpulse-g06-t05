@@ -10,12 +10,12 @@ Pages
 ## Sarah Percio
 
 Cahier des charges
-Données
+Scripts pour données
 Readme
 
 ## Benjamin Pecoraro
 
-Calculs
+Script pour calculs
 Terminal
 CI Linux
 

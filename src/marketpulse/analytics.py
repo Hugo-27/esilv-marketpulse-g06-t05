@@ -108,6 +108,11 @@ def rolling_volatility(returns: pd.DataFrame, window: int = 21) -> pd.DataFrame:
     return (returns.rolling(window).std() * np.sqrt(TRADING_DAYS)).dropna()
 
 
+def moving_averages(closes: pd.Series, windows: tuple[int, ...] = (20, 50)) -> pd.DataFrame:
+    """Mean of the last closes, one column per window. NaN until the window is full."""
+    return pd.DataFrame({window: closes.rolling(window).mean() for window in windows})
+
+
 def rsi(closes: pd.Series, window: int = 14) -> pd.Series:
     """Relative strength index of Wilder: share of recent moves that were gains, from 0 to 100.
 

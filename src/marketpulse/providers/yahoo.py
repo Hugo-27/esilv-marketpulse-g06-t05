@@ -8,7 +8,6 @@ import yfinance as yf
 from marketpulse.config import Market
 from marketpulse.providers.base import PriceHistory, ProviderError, normalise
 
-
 MARGIN_DAYS = 10
 
 
@@ -29,9 +28,9 @@ class YahooProvider:
                 auto_adjust=False,
                 progress=False,
                 timeout=15,
-                threads=False,  # Parallel downloads randomly lose symbols and are slower.
+                threads=False,  
             )
-        except Exception as error:  # yfinance raises many unrelated types
+        except Exception as error:  
             raise ProviderError(f"Yahoo Finance is unreachable: {error}") from error
         if raw is None or raw.empty:
             raise ProviderError("Yahoo Finance returned no data")

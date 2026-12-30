@@ -37,7 +37,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = '-q -m "not network"'
 markers = ["network: needs Internet access to Yahoo Finance (deselected in CI)"]
 
 [tool.ruff]

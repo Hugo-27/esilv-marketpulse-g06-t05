@@ -19,7 +19,7 @@ from marketpulse.providers import (
 )
 from marketpulse.providers.base import normalise
 
-logger = logging.getLogger(name)
+logger = logging.getLogger(__name__)
 
 CACHE_SECONDS = 3600
 _lock = threading.Lock()
